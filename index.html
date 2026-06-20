@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portal Bulutangkis O2SN SD/MI DKI Jakarta 2026</title>
+<link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRng9F_pTkIImU7MLvhMwnhg0X3LqkzV3gnlSY_ZNfCbA&s" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F4F6FB;
+  --surface:#FFFFFF;
+  --surface-2:#FBFCFE;
+  --ink:#0F172A;
+  --ink-soft:#334155;
+  --muted:#64748B;
+  --line:#E5E9F2;
+  --primary:#4F46E5;
+  --primary-dark:#4338CA;
+  --primary-soft:#EEF2FF;
+  --accent:#0EA5E9;
+  --success:#10B981;
+  --success-soft:#ECFDF5;
+  --warn:#F59E0B;
+  --danger:#EF4444;
+  --danger-soft:#FEF2F2;
+  --gold:#F5B301;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  --shadow-lg:0 10px 40px rgba(79,70,229,.18);
+  --grad:linear-gradient(135deg,#4F46E5 0%,#7C3AED 55%,#0EA5E9 120%);
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:14px}
+
+/* ============ LAYOUT SHELL (sticky footer) ============ */
+#app{flex:1 0 auto;display:flex;flex-direction:column}
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 18px}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  background:var(--grad);
+  color:#fff;
+  position:sticky;top:0;z-index:40;
+  box-shadow:0 6px 24px rgba(76,29,149,.22);
+}
+.topbar-inner{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:40px;height:40px;border-radius:11px;background:#fff;padding:4px;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brand .t1{font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.2px}
+.brand .t2{font-size:11px;opacity:.85;font-weight:500}
+.topbar-spacer{flex:1}
+.btn-ghost-light{
+  color:#fff;border:1px solid rgba(255,255,255,.4);
+  padding:8px 14px;border-radius:10px;font-weight:600;font-size:13px;
+  display:inline-flex;align-items:center;gap:7px;transition:.15s;
+}
+.btn-ghost-light:hover{background:rgba(255,255,255,.14)}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  background:#0B1020;color:#E2E8F0;overflow:hidden;white-space:nowrap;
+  font-size:12.5px;font-weight:500;border-bottom:1px solid #1e293b;
+}
+.marquee span{display:inline-block;padding:9px 0;animation:scroll 26s linear infinite}
+.marquee .pill{color:var(--gold);font-weight:700;margin:0 10px}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* ============ HERO STATS ============ */
+.hero{padding:26px 0 8px}
+.hero h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.hero p{color:var(--muted);margin-top:3px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stat{
+  background:var(--surface);border-radius:var(--radius);padding:16px 18px;
+  box-shadow:var(--shadow);border:1px solid var(--line);position:relative;overflow:hidden;
+}
+.stat .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+.stat .num{font-size:26px;font-weight:800;letter-spacing:-.6px}
+.stat .lbl{color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+.stat.s1 .ico{background:var(--primary-soft);color:var(--primary)}
+.stat.s2 .ico{background:#EFF6FF;color:#2563EB}
+.stat.s3 .ico{background:var(--danger-soft);color:#DB2777}
+.stat.s4 .ico{background:var(--success-soft);color:var(--success)}
+
+/* ============ TABS ============ */
+.gtabs{display:flex;gap:8px;margin:22px 0 16px;background:var(--surface);padding:6px;border-radius:13px;width:fit-content;box-shadow:var(--shadow);border:1px solid var(--line)}
+.gtab{padding:9px 18px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--muted);transition:.15s;display:flex;align-items:center;gap:8px}
+.gtab.active{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3)}
+
+/* ============ SECTION CARD ============ */
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:20px}
+.card-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-h h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.card-h .sub{color:var(--muted);font-size:12px;font-weight:500}
+.card-h .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.card-b{padding:18px 20px}
+
+/* ============ BRACKET ============ */
+.bracket-scroll{overflow-x:auto;padding:6px 2px 14px}
+.bracket{display:flex;gap:30px;min-width:max-content;padding:6px}
+.round{display:flex;flex-direction:column;justify-content:space-around;min-width:228px;gap:14px}
+.round-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--primary);text-align:center;margin-bottom:4px}
+.match{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(16,24,40,.05);transition:.15s;
+}
+.match:hover{border-color:#c7d0e6;box-shadow:0 4px 14px rgba(16,24,40,.08)}
+.match .mhead{font-size:10.5px;font-weight:700;color:var(--muted);padding:6px 11px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.match .mhead .rd{color:var(--primary)}
+.player{display:flex;align-items:center;gap:9px;padding:9px 11px;font-size:13px}
+.player+.player{border-top:1px dashed var(--line)}
+.player .nm{flex:1;min-width:0}
+.player .nm b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .nm small{color:var(--muted);font-size:10.5px;font-weight:500}
+.player .seed{font-size:9.5px;font-weight:800;color:var(--primary);background:var(--primary-soft);padding:1px 5px;border-radius:5px}
+.player .sc{font-weight:800;font-size:14px;min-width:22px;text-align:center;color:var(--ink-soft)}
+.player.win{background:var(--success-soft)}
+.player.win .nm b{color:var(--success)}
+.player.win .sc{color:var(--success)}
+.player.tbd .nm b{color:var(--muted);font-weight:500;font-style:italic}
+.match.final-m{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 6px 18px rgba(245,179,1,.18)}
+.match.final-m .mhead .rd{color:#B45309}
+.match.bronze-m{border-color:#CBD5E1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:4px 6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+/* ============ SCHEDULE TABLE ============ */
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{background:#F8FAFC;text-align:left;padding:11px 14px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl tr:hover td{background:#FAFBFE}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.3px}
+.b-r16{background:#EFF6FF;color:#2563EB}
+.b-qf{background:var(--primary-soft);color:var(--primary)}
+.b-sf{background:#FDF2F8;color:#DB2777}
+.b-3{background:#F1F5F9;color:#475569}
+.b-final{background:#FEF7E6;color:#B45309}
+.b-done{background:var(--success-soft);color:var(--success)}
+.b-wait{background:#F1F5F9;color:#94A3B8}
+.b-hidden{background:#FEF2F2;color:#DC2626}
+.score-cell{font-weight:800;font-size:15px;letter-spacing:.5px}
+.vs{color:var(--muted);font-weight:600;margin:0 6px}
+.wn{font-weight:700;color:var(--success)}
+
+/* ============ EMPTY ============ */
+.empty{text-align:center;padding:46px 20px;color:var(--muted)}
+.empty .e-ico{font-size:40px;margin-bottom:8px;opacity:.5}
+
+/* ============ FOOTER (sticky bottom, never pulled up) ============ */
+.footer{
+  flex-shrink:0;background:#0B1020;color:#94A3B8;text-align:center;
+  padding:20px 16px;font-size:12.5px;border-top:3px solid transparent;
+  border-image:var(--grad) 1;
+}
+.footer b{color:#E2E8F0;font-weight:700}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:700;font-size:13.5px;transition:.15s;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3)}
+.btn-primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-outline{border:1.5px solid var(--line);color:var(--ink-soft);background:#fff}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-soft{background:var(--primary-soft);color:var(--primary)}
+.btn-soft:hover{background:#E0E7FF}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{filter:brightness(1.05)}
+.btn-success{background:var(--success);color:#fff}
+.btn-sm{padding:7px 12px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ============ FORMS ============ */
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+.field label .req{color:var(--danger)}
+.input,select.input,textarea.input{
+  width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:.15s;
+}
+.input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+textarea.input{resize:vertical;min-height:70px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.help{font-size:11.5px;color:var(--muted);margin-top:5px}
+
+/* ============ LOGIN ============ */
+.login-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 18px}
+.login-card{background:var(--surface);width:100%;max-width:400px;border-radius:18px;box-shadow:var(--shadow-lg);border:1px solid var(--line);overflow:hidden}
+.login-top{background:var(--grad);padding:28px 28px 24px;text-align:center;color:#fff}
+.login-top img{width:54px;height:54px;border-radius:14px;background:#fff;padding:6px;margin-bottom:12px}
+.login-top h2{font-size:18px;font-weight:800}
+.login-top p{font-size:12.5px;opacity:.9;margin-top:3px}
+.login-body{padding:26px 28px 28px}
+
+/* ============ ADMIN SHELL ============ */
+.admin-shell{flex:1;display:flex;min-height:0}
+.sidebar{width:248px;background:var(--surface);border-right:1px solid var(--line);flex-shrink:0;padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.side-user{display:flex;align-items:center;gap:11px;padding:10px 12px;background:var(--primary-soft);border-radius:11px;margin-bottom:10px}
+.side-user .av{width:38px;height:38px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800}
+.side-user .nm{font-weight:700;font-size:13px}
+.side-user .rl{font-size:11px;color:var(--muted)}
+.navlink{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--ink-soft);transition:.12s}
+.navlink .ic{font-size:16px;width:20px;text-align:center}
+.navlink:hover{background:var(--surface-2)}
+.navlink.active{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.28)}
+.admin-main{flex:1;padding:24px;overflow-y:auto;min-width:0}
+.page-title{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:3px}
+.page-sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+
+/* ============ MODAL ============ */
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-h{padding:18px 22px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px;display:flex;align-items:center;gap:9px}
+.modal-b{padding:20px 22px;font-size:13.5px;color:var(--ink-soft)}
+.modal-f{padding:14px 22px 20px;display:flex;gap:10px;justify-content:flex-end}
+
+/* ============ TOAST ============ */
+#toast-wrap{position:fixed;bottom:22px;right:22px;z-index:120;display:flex;flex-direction:column;gap:10px}
+.toast{background:#0B1020;color:#fff;padding:13px 18px;border-radius:11px;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;animation:slidein .2s ease;max-width:340px}
+.toast.ok{background:#065F46}.toast.err{background:#991B1B}.toast.info{background:#1E293B}
+@keyframes slidein{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ============ MISC ============ */
+.row-actions{display:flex;gap:7px;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .grow{flex:1;min-width:160px}
+.switch{position:relative;display:inline-block;width:42px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#CBD5E1;border-radius:24px;transition:.2s}
+.slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:var(--success)}
+.switch input:checked+.slider:before{transform:translateX(18px)}
+.chip{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+.hide{display:none!important}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.loader{position:fixed;inset:0;background:rgba(244,246,251,.85);display:grid;place-items:center;z-index:200}
+.loader .spin{width:34px;height:34px;border-color:var(--primary-soft);border-top-color:var(--primary)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:920px){
+  .stats{grid-template-columns:1fr 1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:60;transform:translateX(-100%);transition:.2s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .admin-main{padding:16px}
+  .grid2{grid-template-columns:1fr}
+  .mobile-only{display:inline-flex!important}
+}
+@media(min-width:921px){.mobile-only{display:none!important}}
+@media(max-width:540px){
+  .stats{grid-template-columns:1fr 1fr}
+  .brand .t1{font-size:13px}.brand .t2{display:none}
+  .hero h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="boot"><div class="spin"></div></div>
+
+<div id="app"></div>
+
+<!-- FOOTER (always at bottom) -->
+<footer class="footer">
+  © 2026 <b>KKG PJOK Provinsi DKI Jakarta</b> × <b>Gurumasakini</b>. Hak cipta dilindungi.
+</footer>
+
+<div id="toast-wrap"></div>
+<div class="modal-mask" id="modal-mask"><div class="modal" id="modal-box"></div></div>
+
+<script>
+/* =====================================================================
+   KONFIGURASI
+   ===================================================================== */
+const CONFIG = {
+  // >>> ISI dengan URL Web App GAS Anda setelah deploy (lihat README_DEPLOY.md)
+  GAS_URL: "https://script.google.com/macros/s/AKfycbztfTH1LsGz1G7NiNK21AXRpyU5vRGG_WLUIdkD5MSrnpFadnsded1Rv4cCTuQTUXSn/exec",            // contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+  LOGO: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRng9F_pTkIImU7MLvhMwnhg0X3LqkzV3gnlSY_ZNfCbA&s",
+  TITLE: "O2SN Bulutangkis SD/MI",
+  SUBTITLE: "Tingkat Provinsi DKI Jakarta 2026",
+  DEFAULT_ADMIN: { username: "admin", password: "silat2026" },
+  DEFAULT_RUNNING_TEXT: "Selamat datang di Portal Bulutangkis O2SN SD/MI Tingkat Provinsi DKI Jakarta 2026 — Pantau hasil & bagan pertandingan secara langsung!"
+};
+
+const WILAYAH = [
+  "Jakarta Barat 1","Jakarta Barat 2","Jakarta Timur 1","Jakarta Timur 2",
+  "Jakarta Selatan 1","Jakarta Selatan 2","Jakarta Pusat 1","Jakarta Pusat 2",
+  "Jakarta Utara 1","Jakarta Utara 2","Kepulauan Seribu"
+];
+
+/* =====================================================================
+   STRUKTUR BAGAN (16-draw single elimination, dari PDF JADWAL)
+   Slot: {fixed} | {win:matchNo} | {lose:matchNo}
+   ===================================================================== */
+function S(name,region,seed){ return {name,region,seed:seed||null}; }
+
+const BRACKET = {
+  putra:[
+    {no:4, round:"R16",   time:"09:30", s1:S("Ganesha Al Farizi Widayanta","Jakarta Utara",6), s2:S("Muhammad Al Azzam Khairi","Jakarta Selatan")},
+    {no:5, round:"R16",   time:"09:30", s1:S("Pradipta Rasya Hamizan","Jakarta Pusat"),         s2:S("Theodore Wu","Jakarta Utara",5)},
+    {no:7, round:"R16",   time:"09:30", s1:S("Rifki Raditya Pratama","Jakarta Barat"),          s2:S("Muhammad Al Fatih","Kep. Seribu")},
+    {no:9, round:"QF",    time:"10:30", s1:S("Arfan Khai Roni","Jakarta Timur",1),              s2:S("Almer Agfa Priyanto","Jakarta Pusat")},
+    {no:10,round:"QF",    time:"10:30", s1:S("Justin Brilliant Loewe","Jakarta Barat",4),       s2:{win:4}},
+    {no:11,round:"QF",    time:"10:30", s1:{win:5},                                             s2:S("Kenzie Arjuna Saputra","Jakarta Selatan",3)},
+    {no:12,round:"QF",    time:"10:30", s1:{win:7},                                             s2:S("Muhammad Irfan Manik","Jakarta Timur",2)},
+    {no:13,round:"SF",    time:"11:30", s1:{win:9},  s2:{win:10}},
+    {no:14,round:"SF",    time:"11:30", s1:{win:11}, s2:{win:12}},
+    {no:15,round:"3/4",   time:"12:30", s1:{lose:13},s2:{lose:14}},
+    {no:16,round:"Final", time:"12:30", s1:{win:13}, s2:{win:14}}
+  ],
+  putri:[
+    {no:4, round:"R16",   time:"09:00", s1:S("Shafaa Devina Ramadhan","Jakarta Selatan"),       s2:S("Quinsha Hafidza Putri Yunda","Jakarta Pusat")},
+    {no:5, round:"R16",   time:"09:00", s1:S("Yunita Rahmah","Jakarta Utara"),                  s2:S("Fahira Putri Mulyati","Kep. Seribu")},
+    {no:7, round:"R16",   time:"09:00", s1:S("Grace Nathania","Jakarta Barat"),                 s2:S("Bilqis Mikaila Alzafira","Jakarta Pusat")},
+    {no:9, round:"QF",    time:"10:00", s1:S("Madeleine Nathania Wen","Jakarta Barat",1),       s2:S("Joanne Nicole Lyan","Jakarta Utara")},
+    {no:10,round:"QF",    time:"10:00", s1:S("Nayla Azzulfa Qaireen","Jakarta Timur",3),        s2:{win:4}},
+    {no:11,round:"QF",    time:"10:00", s1:{win:5},                                             s2:S("Anggun Mirania","Jakarta Selatan",4)},
+    {no:12,round:"QF",    time:"10:00", s1:{win:7},                                             s2:S("Fatin Kamiliya Zhafirah","Jakarta Timur",2)},
+    {no:13,round:"SF",    time:"11:00", s1:{win:9},  s2:{win:10}},
+    {no:14,round:"SF",    time:"11:00", s1:{win:11}, s2:{win:12}},
+    {no:15,round:"3/4",   time:"12:00", s1:{lose:13},s2:{lose:14}},
+    {no:16,round:"Final", time:"12:00", s1:{win:13}, s2:{win:14}}
+  ]
+};
+const ROUND_ORDER = ["R16","QF","SF","Final","3/4"];
+const ROUND_LABEL = {R16:"16 Besar",QF:"Perempat Final",SF:"Semifinal",Final:"Final","3/4":"Perebutan Juara 3"};
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const State = {
+  session:null,                  // {username} bila login
+  gender:"putra",
+  siswa:[],                      // daftar siswa
+  results:{putra:{},putri:{}},   // {matchNo:{s1,s2,winner,detail,published}}
+  config:{ runningText:CONFIG.DEFAULT_RUNNING_TEXT, resultsVisible:true },
+  admins:[ {username:CONFIG.DEFAULT_ADMIN.username, password:CONFIG.DEFAULT_ADMIN.password} ],
+  view:"dashboard",              // public route / admin page
+  adminPage:"adm-dashboard",
+  loaded:false
+};
+
+/* =====================================================================
+   DATA ADAPTER (GAS utama, LocalStorage fallback senyap)
+   ===================================================================== */
+const LS_KEY = "o2sn_bulutangkis_v1";
+const Adapter = {
+  useGAS(){ return !!CONFIG.GAS_URL; },
+
+  async call(action,payload){
+    if(this.useGAS()){
+      const res = await fetch(CONFIG.GAS_URL,{
+        method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"}, // hindari preflight CORS
+        body:JSON.stringify({action,payload:payload||{}})
+      });
+      const json = await res.json();
+      if(!json.ok) throw new Error(json.error||"Gagal memproses di server");
+      return json.data;
+    } else {
+      return this.local(action,payload);
+    }
+  },
+
+  // ---- LocalStorage engine (fallback) ----
+  _read(){ try{return JSON.parse(localStorage.getItem(LS_KEY))||null}catch(e){return null} },
+  _write(d){ localStorage.setItem(LS_KEY,JSON.stringify(d)); },
+  local(action,p){
+    let d = this._read() || {
+      siswa:[], results:{putra:{},putri:{}},
+      config:{runningText:CONFIG.DEFAULT_RUNNING_TEXT,resultsVisible:true},
+      admins:[{username:CONFIG.DEFAULT_ADMIN.username,password:CONFIG.DEFAULT_ADMIN.password}]
+    };
+    switch(action){
+      case "getAll": return d;
+      case "saveSiswa":{
+        if(p.id){ d.siswa = d.siswa.map(s=>s.id===p.id?{...s,...p}:s); }
+        else { p.id = "S"+Date.now(); p.createdAt=new Date().toISOString(); d.siswa.push(p); }
+        this._write(d); return d.siswa;
+      }
+      case "deleteSiswa":{ d.siswa = d.siswa.filter(s=>s.id!==p.id); this._write(d); return d.siswa; }
+      case "saveResult":{ d.results[p.gender][p.matchNo] = p.data; this._write(d); return d.results; }
+      case "deleteResult":{ delete d.results[p.gender][p.matchNo]; this._write(d); return d.results; }
+      case "saveConfig":{ d.config = {...d.config,...p}; this._write(d); return d.config; }
+      case "addAdmin":{ d.admins.push({username:p.username,password:p.password}); this._write(d); return d.admins; }
+      case "resetPassword":{
+        d.admins = d.admins.map(a=>a.username===p.username?{...a,password:p.password}:a);
+        this._write(d); return d.admins;
+      }
+      case "deleteAdmin":{ d.admins = d.admins.filter(a=>a.username!==p.username); this._write(d); return d.admins; }
+    }
+  }
+};
+
+/* =====================================================================
+   UTIL: TOAST, MODAL, ESCAPE
+   ===================================================================== */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function toast(msg,type="info"){
+  const t=document.createElement("div");
+  t.className="toast "+type;
+  t.innerHTML=(type==="ok"?"✅ ":type==="err"?"⚠️ ":"ℹ️ ")+esc(msg);
+  document.getElementById("toast-wrap").appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transition=".3s";setTimeout(()=>t.remove(),300)},2800);
+}
+function modal({title,icon="",body,actions}){
+  const box=document.getElementById("modal-box");
+  box.innerHTML=`
+    <div class="modal-h">${icon?icon+" ":""}${esc(title)}</div>
+    <div class="modal-b">${body}</div>
+    <div class="modal-f" id="modal-actions"></div>`;
+  const f=box.querySelector("#modal-actions");
+  (actions||[{label:"Tutup",cls:"btn-outline",fn:closeModal}]).forEach(a=>{
+    const b=document.createElement("button");
+    b.className="btn "+(a.cls||"btn-outline");
+    b.innerHTML=a.label;
+    b.onclick=()=>a.fn&&a.fn();
+    f.appendChild(b);
+  });
+  document.getElementById("modal-mask").classList.add("show");
+}
+function closeModal(){ document.getElementById("modal-mask").classList.remove("show"); }
+function confirmModal(msg,onYes,{title="Konfirmasi",danger=false}={}){
+  modal({title,icon:"❓",body:`<p>${esc(msg)}</p>`,actions:[
+    {label:"Batal",cls:"btn-outline",fn:closeModal},
+    {label:danger?"Ya, Hapus":"Ya, Lanjut",cls:danger?"btn-danger":"btn-primary",fn:()=>{closeModal();onYes&&onYes();}}
+  ]});
+}
+document.getElementById("modal-mask").addEventListener("click",e=>{ if(e.target.id==="modal-mask") closeModal(); });
+
+/* =====================================================================
+   RESOLUSI BAGAN (propagasi pemenang/yang kalah)
+   publicOnly=true -> hanya hasil ber-status published yang dipropagasi
+   ===================================================================== */
+function getResult(gender,no,publicOnly){
+  const r = State.results[gender][no];
+  if(!r) return null;
+  if(publicOnly && (r.published===false || !State.config.resultsVisible)) return null;
+  return r;
+}
+function resolveSlot(gender,slot,publicOnly){
+  if(slot.name!==undefined) return {name:slot.name,region:slot.region,seed:slot.seed,decided:true};
+  if(slot.win!==undefined){
+    const r=getResult(gender,slot.win,publicOnly);
+    if(!r||!r.winner) return {name:`Pemenang #${slot.win}`,region:"",seed:null,decided:false};
+    const w = r.winner===1 ? resolveSlot(gender,getMatch(gender,slot.win).s1,publicOnly) : resolveSlot(gender,getMatch(gender,slot.win).s2,publicOnly);
+    return {...w,decided:true};
+  }
+  if(slot.lose!==undefined){
+    const r=getResult(gender,slot.lose,publicOnly);
+    if(!r||!r.winner) return {name:`Kalah #${slot.lose}`,region:"",seed:null,decided:false};
+    const l = r.winner===1 ? resolveSlot(gender,getMatch(gender,slot.lose).s2,publicOnly) : resolveSlot(gender,getMatch(gender,slot.lose).s1,publicOnly);
+    return {...l,decided:true};
+  }
+  return {name:"TBD",region:"",seed:null,decided:false};
+}
+function getMatch(gender,no){ return BRACKET[gender].find(m=>m.no===no); }
+
+/* =====================================================================
+   RENDER: SHELL PUBLIK
+   ===================================================================== */
+function render(){
+  const app=document.getElementById("app");
+  if(State.view==="login" && !State.session){ app.innerHTML=renderLogin(); bindLogin(); return; }
+  if(State.session){ app.innerHTML=renderAdmin(); bindAdmin(); return; }
+  app.innerHTML=renderPublic(); bindPublic();
+}
+
+function topbar(isAdmin){
+  return `<div class="topbar"><div class="container"><div class="topbar-inner">
+    <div class="brand">
+      <img src="${CONFIG.LOGO}" alt="logo"/>
+      <div><div class="t1">${esc(CONFIG.TITLE)}</div><div class="t2">${esc(CONFIG.SUBTITLE)}</div></div>
+    </div>
+    <div class="topbar-spacer"></div>
+    ${isAdmin
+      ? `<button class="btn-ghost-light" onclick="doLogout()">⏻ Keluar</button>`
+      : `<button class="btn-ghost-light" onclick="goLogin()">🔒 Login Admin</button>`}
+  </div></div></div>`;
+}
+
+function renderPublic(){
+  const sCount = State.siswa.length;
+  const pPutra = State.siswa.filter(s=>s.jenisKelamin==="L").length;
+  const pPutri = State.siswa.filter(s=>s.jenisKelamin==="P").length;
+  // hitung match selesai (published & ada winner)
+  let done=0,total=0;
+  ["putra","putri"].forEach(g=>BRACKET[g].forEach(m=>{ total++; const r=getResult(g,m.no,true); if(r&&r.winner) done++; }));
+  return `
+  ${topbar(false)}
+  <div class="marquee"><span>📢 <span class="pill">INFO</span> ${esc(State.config.runningText)}</span></div>
+  <div class="container hero">
+    <h1>Dashboard Pertandingan</h1>
+    <p>Hasil & bagan pertandingan bulutangkis O2SN SD/MI DKI Jakarta 2026 — diperbarui langsung.</p>
+    <div class="stats">
+      <div class="stat s1"><div class="ico">👥</div><div class="num">${sCount}</div><div class="lbl">Total Peserta Terdaftar</div></div>
+      <div class="stat s2"><div class="ico">🏸</div><div class="num">${pPutra}</div><div class="lbl">Peserta Putra</div></div>
+      <div class="stat s3"><div class="ico">🏸</div><div class="num">${pPutri}</div><div class="lbl">Peserta Putri</div></div>
+      <div class="stat s4"><div class="ico">✅</div><div class="num">${done}/${total}</div><div class="lbl">Pertandingan Selesai</div></div>
+    </div>
+    <div class="gtabs">
+      <button class="gtab ${State.gender==="putra"?"active":""}" onclick="setGender('putra')">🟦 Tunggal Putra</button>
+      <button class="gtab ${State.gender==="putri"?"active":""}" onclick="setGender('putri')">🟪 Tunggal Putri</button>
+    </div>
+    ${renderBracketCard(State.gender,true)}
+    ${renderScheduleCard(State.gender,true)}
+  </div>`;
+}
+
+function renderBracketCard(gender,publicOnly){
+  const cols = ROUND_ORDER.map(rd=>{
+    const matches = BRACKET[gender].filter(m=>m.round===rd);
+    if(!matches.length) return "";
+    return `<div class="round">
+      <div class="round-title">${ROUND_LABEL[rd]}</div>
+      ${matches.map(m=>renderMatchCard(gender,m,publicOnly)).join("")}
+    </div>`;
+  }).join("");
+  return `<div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Bagan Pertandingan ${gender==="putra"?"Tunggal Putra":"Tunggal Putri"}</h3>
+      <span class="sub" style="margin-left:auto">Geser ke samping untuk melihat seluruh babak →</span></div>
+    <div class="card-b">
+      <div class="legend">
+        <span><i style="background:var(--success)"></i> Pemenang</span>
+        <span><i style="background:var(--primary-soft)"></i> Unggulan [n]</span>
+        <span><i style="background:#CBD5E1"></i> Belum ditentukan</span>
+      </div>
+      <div class="bracket-scroll"><div class="bracket">${cols}</div></div>
+    </div>
+  </div>`;
+}
+
+function renderMatchCard(gender,m,publicOnly){
+  const r=getResult(gender,m.no,publicOnly);
+  const a=resolveSlot(gender,m.s1,publicOnly), b=resolveSlot(gender,m.s2,publicOnly);
+  const sc1=r&&r.winner?r.s1:"", sc2=r&&r.winner?r.s2:"";
+  const w1=r&&r.winner===1, w2=r&&r.winner===2;
+  const cls = m.round==="Final"?"final-m":(m.round==="3/4"?"bronze-m":"");
+  function line(p,sc,win){
+    return `<div class="player ${win?"win":""} ${p.decided?"":"tbd"}">
+      <div class="nm"><b>${esc(p.name)}${win?" ✓":""}</b>${p.region?`<small>${esc(p.region)}</small>`:""}</div>
+      ${p.seed?`<span class="seed">${p.seed}</span>`:""}
+      <span class="sc">${sc!==""?esc(sc):"–"}</span>
+    </div>`;
+  }
+  return `<div class="match ${cls}">
+    <div class="mhead"><span>Match #${m.no}</span><span class="rd">${m.time}</span></div>
+    ${line(a,sc1,w1)}${line(b,sc2,w2)}
+  </div>`;
+}
+
+function renderScheduleCard(gender,publicOnly){
+  const rows = BRACKET[gender].map(m=>{
+    const r=getResult(gender,m.no,publicOnly);
+    const a=resolveSlot(gender,m.s1,publicOnly), b=resolveSlot(gender,m.s2,publicOnly);
+    const bcls = {R16:"b-r16",QF:"b-qf",SF:"b-sf","3/4":"b-3",Final:"b-final"}[m.round];
+    let status,scoreCell;
+    if(r&&r.winner){
+      status=`<span class="badge b-done">Selesai</span>`;
+      const wn = r.winner===1?a.name:b.name;
+      scoreCell=`<span class="score-cell">${esc(r.s1)}<span class="vs">-</span>${esc(r.s2)}</span><br><small class="wn">🏆 ${esc(wn)}</small>`;
+    } else if(getResult(gender,m.no,false) && publicOnly){
+      status=`<span class="badge b-hidden">Disembunyikan</span>`; scoreCell=`<span class="vs">— belum dipublikasikan —</span>`;
+    } else {
+      status=`<span class="badge b-wait">Menunggu</span>`; scoreCell=`<span class="vs">vs</span>`;
+    }
+    return `<tr>
+      <td><b>#${m.no}</b></td>
+      <td>${m.time}</td>
+      <td><span class="badge ${bcls}">${ROUND_LABEL[m.round]}</span></td>
+      <td><b>${esc(a.name)}</b>${a.region?`<br><small style="color:var(--muted)">${esc(a.region)}</small>`:""}</td>
+      <td style="text-align:center">${scoreCell}</td>
+      <td><b>${esc(b.name)}</b>${b.region?`<br><small style="color:var(--muted)">${esc(b.region)}</small>`:""}</td>
+      <td>${status}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Jadwal & Hasil ${gender==="putra"?"Tunggal Putra":"Tunggal Putri"}</h3>
+      <span class="sub" style="margin-left:auto">${BRACKET[gender].length} pertandingan</span></div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>No</th><th>Waktu</th><th>Babak</th><th>Pemain 1</th><th>Skor</th><th>Pemain 2</th><th>Status</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+  </div>`;
+}
+
+/* =====================================================================
+   RENDER: LOGIN
+   ===================================================================== */
+function renderLogin(){
+  return `${topbar(false)}
+  <div class="login-wrap"><div class="login-card">
+    <div class="login-top">
+      <img src="${CONFIG.LOGO}"/>
+      <h2>Login Admin</h2><p>Masuk untuk mengelola data pertandingan</p>
+    </div>
+    <div class="login-body">
+      <div class="field"><label>Username</label>
+        <input class="input" id="lg-user" placeholder="admin" autocomplete="username"/></div>
+      <div class="field"><label>Password</label>
+        <input class="input" id="lg-pass" type="password" placeholder="••••••••" autocomplete="current-password"/></div>
+      <button class="btn btn-primary" style="width:100%" id="lg-btn">Masuk →</button>
+      <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="goPublic()">← Kembali ke Dashboard</button>
+    </div>
+  </div></div>`;
+}
+function bindLogin(){
+  const btn=document.getElementById("lg-btn");
+  const tryLogin=()=>{
+    const u=document.getElementById("lg-user").value.trim();
+    const p=document.getElementById("lg-pass").value;
+    const found=State.admins.find(a=>a.username===u && a.password===p);
+    if(found){ State.session={username:u}; State.view="dashboard"; State.adminPage="adm-dashboard"; render(); toast("Selamat datang, "+u+"!","ok"); }
+    else toast("Username atau password salah.","err");
+  };
+  btn.onclick=tryLogin;
+  document.getElementById("lg-pass").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin();});
+}
+
+/* =====================================================================
+   RENDER: ADMIN
+   ===================================================================== */
+const ADMIN_NAV=[
+  {id:"adm-dashboard",ic:"📊",label:"Dashboard"},
+  {id:"adm-siswa",ic:"👥",label:"Input Data Siswa"},
+  {id:"adm-hasil",ic:"🏸",label:"Input Hasil Pertandingan"},
+  {id:"adm-config",ic:"⚙️",label:"Konfigurasi"},
+  {id:"adm-print",ic:"🖨️",label:"Print & Export Excel"}
+];
+function renderAdmin(){
+  return `${topbar(true)}
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-user">
+        <div class="av">${esc(State.session.username[0].toUpperCase())}</div>
+        <div><div class="nm">${esc(State.session.username)}</div><div class="rl">Administrator</div></div>
+      </div>
+      ${ADMIN_NAV.map(n=>`<a class="navlink ${State.adminPage===n.id?"active":""}" onclick="setAdminPage('${n.id}')"><span class="ic">${n.ic}</span> ${n.label}</a>`).join("")}
+      <div style="flex:1"></div>
+      <a class="navlink" onclick="previewPublic()"><span class="ic">🌐</span> Lihat Halaman Publik</a>
+    </aside>
+    <main class="admin-main" id="admin-main">
+      <button class="btn btn-outline btn-sm mobile-only" style="margin-bottom:14px" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
+      ${renderAdminPage()}
+    </main>
+  </div>`;
+}
+function renderAdminPage(){
+  switch(State.adminPage){
+    case "adm-dashboard": return admDashboard();
+    case "adm-siswa": return admSiswa();
+    case "adm-hasil": return admHasil();
+    case "adm-config": return admConfig();
+    case "adm-print": return admPrint();
+  }
+}
+
+/* ---- Admin: Dashboard ---- */
+function admDashboard(){
+  const total=State.siswa.length;
+  const l=State.siswa.filter(s=>s.jenisKelamin==="L").length;
+  const p=State.siswa.filter(s=>s.jenisKelamin==="P").length;
+  let done=0,tot=0; ["putra","putri"].forEach(g=>BRACKET[g].forEach(m=>{tot++;const r=getResult(g,m.no,false);if(r&&r.winner)done++;}));
+  return `<div class="page-title">Ringkasan</div>
+  <div class="page-sub">Statistik & status pertandingan terkini.</div>
+  <div class="stats" style="margin-top:0">
+    <div class="stat s1"><div class="ico">👥</div><div class="num">${total}</div><div class="lbl">Total Peserta</div></div>
+    <div class="stat s2"><div class="ico">🏸</div><div class="num">${l}</div><div class="lbl">Peserta Putra</div></div>
+    <div class="stat s3"><div class="ico">🏸</div><div class="num">${p}</div><div class="lbl">Peserta Putri</div></div>
+    <div class="stat s4"><div class="ico">✅</div><div class="num">${done}/${tot}</div><div class="lbl">Match Terisi</div></div>
+  </div>
+  <div class="gtabs" style="margin-top:22px">
+    <button class="gtab ${State.gender==="putra"?"active":""}" onclick="setGenderAdmin('putra')">🟦 Putra</button>
+    <button class="gtab ${State.gender==="putri"?"active":""}" onclick="setGenderAdmin('putri')">🟪 Putri</button>
+  </div>
+  ${renderBracketCard(State.gender,false)}
+  ${renderScheduleCard(State.gender,false)}`;
+}
+
+/* ---- Admin: Siswa ---- */
+function admSiswa(){
+  const rows = State.siswa.length ? State.siswa.map((s,i)=>`<tr>
+      <td>${i+1}</td>
+      <td><b>${esc(s.nama)}</b></td>
+      <td>${esc(s.nisn)}</td>
+      <td>${s.jenisKelamin==="L"?"Putra":"Putri"}</td>
+      <td>${esc(s.asalSekolah)}</td>
+      <td><span class="chip">${esc(s.asalWilayah)}</span></td>
+      <td><div class="row-actions">
+        <button class="btn btn-soft btn-sm" onclick="editSiswa('${s.id}')">✏️ Edit</button>
+        <button class="btn btn-outline btn-sm" onclick="delSiswa('${s.id}')">🗑️</button>
+      </div></td>
+    </tr>`).join("")
+    : `<tr><td colspan="7"><div class="empty"><div class="e-ico">📭</div>Belum ada data siswa. Tambahkan peserta baru.</div></td></tr>`;
+  return `<div class="page-title">Input Data Siswa</div>
+  <div class="page-sub">Tambah, ubah, atau hapus data peserta pertandingan.</div>
+  <div class="card"><div class="card-b" id="siswa-form">${siswaFormHTML()}</div></div>
+  <div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Daftar Peserta</h3><span class="sub" style="margin-left:auto">${State.siswa.length} peserta</span></div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>#</th><th>Nama</th><th>NISN</th><th>Gender</th><th>Asal Sekolah</th><th>Wilayah</th><th>Aksi</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+  </div>`;
+}
+function siswaFormHTML(s){
+  s=s||{};
+  return `<input type="hidden" id="sf-id" value="${esc(s.id||"")}"/>
+  <div class="grid2">
+    <div class="field"><label>Nama Lengkap <span class="req">*</span></label><input class="input" id="sf-nama" value="${esc(s.nama||"")}" placeholder="Nama siswa"/></div>
+    <div class="field"><label>NISN <span class="req">*</span></label><input class="input" id="sf-nisn" value="${esc(s.nisn||"")}" placeholder="10 digit NISN"/></div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Jenis Kelamin <span class="req">*</span></label>
+      <select class="input" id="sf-jk">
+        <option value="">— Pilih —</option>
+        <option value="L" ${s.jenisKelamin==="L"?"selected":""}>Laki-laki (Putra)</option>
+        <option value="P" ${s.jenisKelamin==="P"?"selected":""}>Perempuan (Putri)</option>
+      </select></div>
+    <div class="field"><label>Asal Wilayah <span class="req">*</span></label>
+      <select class="input" id="sf-wil">
+        <option value="">— Pilih —</option>
+        ${WILAYAH.map(w=>`<option ${s.asalWilayah===w?"selected":""}>${w}</option>`).join("")}
+      </select></div>
+  </div>
+  <div class="field"><label>Asal Sekolah <span class="req">*</span></label><input class="input" id="sf-sek" value="${esc(s.asalSekolah||"")}" placeholder="Nama sekolah (SD/MI)"/></div>
+  <div class="row-actions">
+    <button class="btn btn-primary" onclick="saveSiswa()">${s.id?"💾 Simpan Perubahan":"➕ Tambah Peserta"}</button>
+    ${s.id?`<button class="btn btn-outline" onclick="resetSiswaForm()">Batal Edit</button>`:""}
+  </div>`;
+}
+
+/* ---- Admin: Hasil Pertandingan ---- */
+function admHasil(){
+  return `<div class="page-title">Input Hasil Pertandingan</div>
+  <div class="page-sub">Masukkan skor — bagan & jadwal otomatis diperbarui mengikuti pemenang.</div>
+  <div class="gtabs">
+    <button class="gtab ${State.gender==="putra"?"active":""}" onclick="setGenderAdmin('putra')">🟦 Putra</button>
+    <button class="gtab ${State.gender==="putri"?"active":""}" onclick="setGenderAdmin('putri')">🟪 Putri</button>
+  </div>
+  <div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Daftar Match — ${State.gender==="putra"?"Putra":"Putri"}</h3></div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>#</th><th>Babak</th><th>Pemain 1</th><th>Pemain 2</th><th>Skor</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody>${BRACKET[State.gender].map(m=>hasilRow(State.gender,m)).join("")}</tbody>
+    </table></div>
+  </div>`;
+}
+function hasilRow(gender,m){
+  const r=getResult(gender,m.no,false);
+  const a=resolveSlot(gender,m.s1,false), b=resolveSlot(gender,m.s2,false);
+  const ready = a.decided && b.decided;
+  let status;
+  if(r&&r.winner){ status = r.published===false ? `<span class="badge b-hidden">Tersembunyi</span>` : `<span class="badge b-done">Tampil</span>`; }
+  else status = ready?`<span class="badge b-wait">Siap diinput</span>`:`<span class="badge b-3">Menunggu babak sebelumnya</span>`;
+  return `<tr>
+    <td><b>#${m.no}</b><br><small style="color:var(--muted)">${m.time}</small></td>
+    <td><span class="badge ${ {R16:'b-r16',QF:'b-qf',SF:'b-sf','3/4':'b-3',Final:'b-final'}[m.round] }">${ROUND_LABEL[m.round]}</span></td>
+    <td>${esc(a.name)}${a.decided?"":` <small style="color:var(--muted)">(TBD)</small>`}</td>
+    <td>${esc(b.name)}${b.decided?"":` <small style="color:var(--muted)">(TBD)</small>`}</td>
+    <td style="text-align:center">${r&&r.winner?`<b class="score-cell">${esc(r.s1)}-${esc(r.s2)}</b>`:"—"}</td>
+    <td>${status}</td>
+    <td><button class="btn ${ready?'btn-soft':'btn-outline'} btn-sm" ${ready?"":"disabled"} onclick="openHasil('${gender}',${m.no})">✏️ Input</button></td>
+  </tr>`;
+}
+function openHasil(gender,no){
+  const m=getMatch(gender,no);
+  const a=resolveSlot(gender,m.s1,false), b=resolveSlot(gender,m.s2,false);
+  const r=State.results[gender][no]||{};
+  modal({title:`Input Hasil Match #${no} — ${ROUND_LABEL[m.round]}`,icon:"🏸",
+    body:`
+    <div class="field"><label>${esc(a.name)} <small style="color:var(--muted)">${esc(a.region||"")}</small></label>
+      <input class="input" id="h-s1" type="number" min="0" value="${r.s1!=null?r.s1:""}" placeholder="Skor / game menang (mis. 2)"/></div>
+    <div class="field"><label>${esc(b.name)} <small style="color:var(--muted)">${esc(b.region||"")}</small></label>
+      <input class="input" id="h-s2" type="number" min="0" value="${r.s2!=null?r.s2:""}" placeholder="Skor / game menang (mis. 0)"/></div>
+    <div class="field"><label>Detail Skor (opsional)</label>
+      <input class="input" id="h-detail" value="${esc(r.detail||"")}" placeholder="mis. 21-15, 21-18"/>
+      <div class="help">Pemenang ditentukan otomatis dari skor terbesar. Pemenang akan mengalir ke babak berikutnya.</div></div>
+    <div class="field" style="display:flex;align-items:center;gap:10px;margin-bottom:0">
+      <label class="switch"><input type="checkbox" id="h-pub" ${r.published!==false?"checked":""}/><span class="slider"></span></label>
+      <span style="font-weight:600">Publikasikan hasil ini ke halaman publik</span></div>`,
+    actions:[
+      ...(r.winner?[{label:"🗑️ Hapus Hasil",cls:"btn-danger",fn:()=>{closeModal();delResult(gender,no);}}]:[]),
+      {label:"Batal",cls:"btn-outline",fn:closeModal},
+      {label:"💾 Simpan",cls:"btn-primary",fn:()=>saveResult(gender,no)}
+    ]});
+}
+
+/* ---- Admin: Konfigurasi ---- */
+function admConfig(){
+  return `<div class="page-title">Konfigurasi</div>
+  <div class="page-sub">Pengaturan akun, tampilan, dan visibilitas hasil.</div>
+
+  <div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Running Text Dashboard</h3></div>
+    <div class="card-b">
+      <div class="field"><label>Teks berjalan di halaman depan</label>
+        <textarea class="input" id="cfg-rt">${esc(State.config.runningText)}</textarea></div>
+      <button class="btn btn-primary" onclick="saveRunningText()">💾 Simpan Running Text</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Visibilitas Hasil (On/Off Global)</h3></div>
+    <div class="card-b">
+      <div style="display:flex;align-items:center;gap:12px">
+        <label class="switch"><input type="checkbox" id="cfg-vis" ${State.config.resultsVisible?"checked":""} onchange="toggleGlobalVisibility(this.checked)"/><span class="slider"></span></label>
+        <div><b>Tampilkan semua hasil di halaman publik</b>
+          <div class="help">Bila dimatikan, seluruh skor disembunyikan dari publik (data tetap tersimpan). Visibilitas per-match diatur saat input skor.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Reset Password</h3></div>
+    <div class="card-b" id="rp-wrap">
+      <div class="grid2">
+        <div class="field"><label>Akun</label>
+          <select class="input" id="rp-user">${State.admins.map(a=>`<option ${a.username===State.session.username?"selected":""}>${esc(a.username)}</option>`).join("")}</select></div>
+        <div class="field"><label>Password Baru</label><input class="input" id="rp-pass" type="password" placeholder="Minimal 6 karakter"/></div>
+      </div>
+      <button class="btn btn-primary" onclick="resetPassword()">🔑 Reset Password</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><span class="dot"></span><h3>Tambah Admin</h3></div>
+    <div class="card-b">
+      <div class="grid2">
+        <div class="field"><label>Username Baru</label><input class="input" id="ad-user" placeholder="username"/></div>
+        <div class="field"><label>Password</label><input class="input" id="ad-pass" type="password" placeholder="password"/></div>
+      </div>
+      <button class="btn btn-primary" onclick="addAdmin()">➕ Tambah Admin</button>
+      <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
+        <thead><tr><th>#</th><th>Username</th><th>Aksi</th></tr></thead>
+        <tbody>${State.admins.map((a,i)=>`<tr><td>${i+1}</td><td><b>${esc(a.username)}</b>${a.username===State.session.username?' <span class="chip">Anda</span>':''}</td>
+          <td>${a.username===State.session.username?'<small style="color:var(--muted)">—</small>':`<button class="btn btn-outline btn-sm" onclick="delAdmin('${esc(a.username)}')">🗑️ Hapus</button>`}</td></tr>`).join("")}</tbody>
+      </table></div>
+    </div>
+  </div>`;
+}
+
+/* ---- Admin: Print & Export ---- */
+function admPrint(){
+  return `<div class="page-title">Print & Export Excel</div>
+  <div class="page-sub">Cetak hasil pertandingan atau unduh data dalam format Excel.</div>
+  <div class="card"><div class="card-b">
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="printResults('putra')">🖨️ Print Hasil Putra</button>
+      <button class="btn btn-primary" onclick="printResults('putri')">🖨️ Print Hasil Putri</button>
+      <button class="btn btn-outline" onclick="printResults('all')">🖨️ Print Semua</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:6px 0 16px"/>
+    <div class="toolbar">
+      <button class="btn btn-success" onclick="exportExcel('hasil')">📊 Export Hasil (.xlsx)</button>
+      <button class="btn btn-success" onclick="exportExcel('siswa')">📊 Export Data Siswa (.xlsx)</button>
+    </div>
+    <div class="help">Print membuka jendela baru siap cetak (termasuk logo). Export menghasilkan file Excel berisi tabel jadwal/hasil dan daftar peserta.</div>
+  </div></div>`;
+}
+
+/* =====================================================================
+   AKSI ADMIN
+   ===================================================================== */
+async function withSave(fn,okMsg){
+  try{ await fn(); if(okMsg) toast(okMsg,"ok"); render(); }
+  catch(e){ console.error(e); toast(e.message||"Terjadi kesalahan","err"); }
+}
+
+function saveSiswa(){
+  const id=document.getElementById("sf-id").value;
+  const data={ id:id||undefined,
+    nama:document.getElementById("sf-nama").value.trim(),
+    nisn:document.getElementById("sf-nisn").value.trim(),
+    jenisKelamin:document.getElementById("sf-jk").value,
+    asalSekolah:document.getElementById("sf-sek").value.trim(),
+    asalWilayah:document.getElementById("sf-wil").value
+  };
+  if(!data.nama||!data.nisn||!data.jenisKelamin||!data.asalSekolah||!data.asalWilayah){ toast("Lengkapi semua field bertanda *","err"); return; }
+  withSave(async()=>{ State.siswa=await Adapter.call("saveSiswa",data); }, id?"Data siswa diperbarui":"Peserta ditambahkan");
+}
+function editSiswa(id){
+  const s=State.siswa.find(x=>x.id===id);
+  document.getElementById("siswa-form").innerHTML=siswaFormHTML(s);
+  document.getElementById("siswa-form").scrollIntoView({behavior:"smooth"});
+}
+function resetSiswaForm(){ document.getElementById("siswa-form").innerHTML=siswaFormHTML(); }
+function delSiswa(id){
+  const s=State.siswa.find(x=>x.id===id);
+  confirmModal(`Hapus peserta "${s.nama}"?`,()=>withSave(async()=>{State.siswa=await Adapter.call("deleteSiswa",{id});},"Peserta dihapus"),{danger:true});
+}
+
+function saveResult(gender,no){
+  const s1=parseInt(document.getElementById("h-s1").value);
+  const s2=parseInt(document.getElementById("h-s2").value);
+  const detail=document.getElementById("h-detail").value.trim();
+  const published=document.getElementById("h-pub").checked;
+  if(isNaN(s1)||isNaN(s2)){ toast("Skor harus diisi angka","err"); return; }
+  if(s1===s2){ toast("Skor tidak boleh seri — harus ada pemenang","err"); return; }
+  const data={ s1,s2,detail,published, winner:s1>s2?1:2 };
+  closeModal();
+  withSave(async()=>{ State.results=await Adapter.call("saveResult",{gender,matchNo:no,data}); }, `Hasil Match #${no} tersimpan & bagan diperbarui`);
+}
+function delResult(gender,no){
+  confirmModal(`Hapus hasil Match #${no}? Pemain di babak selanjutnya akan kembali "TBD".`,
+    ()=>withSave(async()=>{State.results=await Adapter.call("deleteResult",{gender,matchNo:no});},"Hasil dihapus"),{danger:true});
+}
+
+function saveRunningText(){
+  const t=document.getElementById("cfg-rt").value.trim();
+  withSave(async()=>{ State.config=await Adapter.call("saveConfig",{runningText:t}); }, "Running text disimpan");
+}
+function toggleGlobalVisibility(v){
+  withSave(async()=>{ State.config=await Adapter.call("saveConfig",{resultsVisible:v}); }, v?"Hasil ditampilkan ke publik":"Hasil disembunyikan dari publik");
+}
+function resetPassword(){
+  const u=document.getElementById("rp-user").value;
+  const p=document.getElementById("rp-pass").value;
+  if(p.length<6){ toast("Password minimal 6 karakter","err"); return; }
+  confirmModal(`Reset password untuk akun "${u}"?`,()=>withSave(async()=>{
+    State.admins=await Adapter.call("resetPassword",{username:u,password:p});
+  },"Password berhasil direset"));
+}
+function addAdmin(){
+  const u=document.getElementById("ad-user").value.trim();
+  const p=document.getElementById("ad-pass").value;
+  if(!u||p.length<6){ toast("Username wajib & password minimal 6 karakter","err"); return; }
+  if(State.admins.some(a=>a.username===u)){ toast("Username sudah ada","err"); return; }
+  withSave(async()=>{ State.admins=await Adapter.call("addAdmin",{username:u,password:p}); }, "Admin baru ditambahkan");
+}
+function delAdmin(u){
+  confirmModal(`Hapus admin "${u}"?`,()=>withSave(async()=>{State.admins=await Adapter.call("deleteAdmin",{username:u});},"Admin dihapus"),{danger:true});
+}
+
+/* =====================================================================
+   PRINT
+   ===================================================================== */
+function buildPrintTable(gender){
+  const rows=BRACKET[gender].map(m=>{
+    const r=getResult(gender,m.no,false);
+    const a=resolveSlot(gender,m.s1,false), b=resolveSlot(gender,m.s2,false);
+    const sc=r&&r.winner?`${r.s1} - ${r.s2}`:"-";
+    const wn=r&&r.winner?(r.winner===1?a.name:b.name):"-";
+    return `<tr><td>#${m.no}</td><td>${m.time}</td><td>${ROUND_LABEL[m.round]}</td>
+      <td>${esc(a.name)}</td><td style="text-align:center">${sc}</td><td>${esc(b.name)}</td><td><b>${esc(wn)}</b></td></tr>`;
+  }).join("");
+  return `<h2>Tunggal ${gender==="putra"?"Putra":"Putri"}</h2>
+    <table><thead><tr><th>No</th><th>Waktu</th><th>Babak</th><th>Pemain 1</th><th>Skor</th><th>Pemain 2</th><th>Pemenang</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function printResults(which){
+  const body=(which==="all"?["putra","putri"]:[which]).map(buildPrintTable).join("");
+  const w=window.open("","_blank");
+  w.document.write(`<!DOCTYPE html><html><head><title>Hasil O2SN Bulutangkis</title>
+    <style>
+      body{font-family:Inter,Arial,sans-serif;color:#0F172A;padding:28px}
+      .ph{display:flex;align-items:center;gap:14px;border-bottom:3px solid #4F46E5;padding-bottom:14px;margin-bottom:18px}
+      .ph img{width:54px;height:54px;object-fit:contain}
+      .ph h1{font-size:18px;margin:0}.ph p{margin:2px 0 0;color:#64748B;font-size:13px}
+      h2{font-size:15px;margin:22px 0 8px;color:#4F46E5}
+      table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
+      th,td{border:1px solid #CBD5E1;padding:7px 9px;text-align:left}
+      th{background:#EEF2FF}
+      .ft{margin-top:26px;text-align:center;color:#64748B;font-size:11px;border-top:1px solid #CBD5E1;padding-top:12px}
+      @media print{button{display:none}}
+    </style></head><body>
+    <div class="ph"><img src="${CONFIG.LOGO}"/><div><h1>${esc(CONFIG.TITLE)}</h1><p>${esc(CONFIG.SUBTITLE)} — Hasil Pertandingan</p></div></div>
+    ${body}
+    <div class="ft">© 2026 KKG PJOK Provinsi DKI Jakarta × Gurumasakini. Hak cipta dilindungi.</div>
+    <p style="text-align:center;margin-top:14px"><button onclick="window.print()">🖨️ Cetak</button></p>
+    </body></html>`);
+  w.document.close();
+}
+
+/* =====================================================================
+   EXPORT EXCEL (SheetJS lazy-load)
+   ===================================================================== */
+function loadSheetJS(){
+  return new Promise((res,rej)=>{
+    if(window.XLSX) return res();
+    const s=document.createElement("script");
+    s.src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js";
+    s.onload=()=>res(); s.onerror=()=>rej(new Error("Gagal memuat pustaka Excel"));
+    document.head.appendChild(s);
+  });
+}
+async function exportExcel(type){
+  try{
+    toast("Menyiapkan file Excel...","info");
+    await loadSheetJS();
+    const wb=XLSX.utils.book_new();
+    if(type==="siswa"){
+      const data=State.siswa.map((s,i)=>({No:i+1,Nama:s.nama,NISN:s.nisn,"Jenis Kelamin":s.jenisKelamin==="L"?"Putra":"Putri","Asal Sekolah":s.asalSekolah,"Asal Wilayah":s.asalWilayah}));
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.length?data:[{Info:"Belum ada data"}]),"Data Siswa");
+      XLSX.writeFile(wb,"Data_Siswa_O2SN_Bulutangkis.xlsx");
+    } else {
+      ["putra","putri"].forEach(g=>{
+        const data=BRACKET[g].map(m=>{
+          const r=getResult(g,m.no,false);
+          const a=resolveSlot(g,m.s1,false), b=resolveSlot(g,m.s2,false);
+          return {No:"#"+m.no,Waktu:m.time,Babak:ROUND_LABEL[m.round],"Pemain 1":a.name,"Pemain 2":b.name,
+            Skor:r&&r.winner?`${r.s1}-${r.s2}`:"-",Pemenang:r&&r.winner?(r.winner===1?a.name:b.name):"-"};
+        });
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data),g==="putra"?"Tunggal Putra":"Tunggal Putri");
+      });
+      XLSX.writeFile(wb,"Hasil_O2SN_Bulutangkis.xlsx");
+    }
+    toast("File Excel berhasil diunduh","ok");
+  }catch(e){ toast(e.message,"err"); }
+}
+
+/* =====================================================================
+   NAVIGASI & BINDING
+   ===================================================================== */
+function setGender(g){ State.gender=g; render(); }
+function setGenderAdmin(g){ State.gender=g; render(); }
+function setAdminPage(id){ State.adminPage=id; render(); const sb=document.getElementById("sidebar"); if(sb)sb.classList.remove("open"); }
+function goLogin(){ State.view="login"; render(); }
+function goPublic(){ State.view="dashboard"; render(); }
+function previewPublic(){ window.open(location.href,"_blank"); }
+function doLogout(){ confirmModal("Keluar dari panel admin?",()=>{ State.session=null; State.view="dashboard"; render(); toast("Anda telah keluar","info"); }); }
+function bindPublic(){}
+function bindAdmin(){}
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+async function boot(){
+  try{
+    const d=await Adapter.call("getAll");
+    if(d){
+      State.siswa=d.siswa||[];
+      State.results=d.results||{putra:{},putri:{}};
+      if(!State.results.putra)State.results.putra={}; if(!State.results.putri)State.results.putri={};
+      State.config={...State.config,...(d.config||{})};
+      State.admins=(d.admins&&d.admins.length)?d.admins:State.admins;
+    }
+  }catch(e){
+    console.warn("Load gagal, memakai data lokal:",e);
+    toast("Mode offline / data lokal aktif","info");
+  }
+  State.loaded=true;
+  document.getElementById("boot").style.display="none";
+  render();
+}
+boot();
+</script>
+</body>
+</html>
